@@ -16,6 +16,7 @@ https://api.telebee.ai/mcp
 | --- | --- |
 | [`grok/`](./grok) | Grok Build plugin: hosted MCP server and skill |
 | [`openclaw/`](./openclaw) | OpenClaw plugin: hosted MCP server and skill |
+| [`hermes/`](./hermes) | Hermes Agent plugin: approval and number checks around the hosted MCP server, plus a skill |
 | [`claude/`](./claude) | Claude and Claude Code plugin: hosted MCP server and skill |
 | [`cursor/`](./cursor) | Cursor and Grok Bot plugin: hosted MCP server |
 | [`skill/`](./skill) | Standalone agent skill for MCP or REST |

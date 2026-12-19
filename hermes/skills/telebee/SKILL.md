@@ -1,0 +1,57 @@
+---
+name: telebee
+description: Place real phone calls to US and Canadian numbers through Telebee's MCP tools (mcp__telebee__*), stay on the call with track_call, and answer the phone agent's live questions. Not for calls to other countries.
+version: 2.1.0
+homepage: https://telebee.ai
+license: MIT
+metadata: {"hermes":{"plugin":"telebee","mcp_url":"https://api.telebee.ai/mcp","auth":"oauth","scopes":["calls:read","calls:write"]}}
+---
+
+# Telebee for Hermes Agent
+
+Telebee gives you a real phone line for US and Canadian numbers. Its tools come from Telebee's hosted MCP server, so in Hermes they are named `mcp__telebee__<tool>` (`mcp__telebee__place_call`, `mcp__telebee__track_call`, and so on).
+
+## If the tools are missing
+
+When no `mcp__telebee__*` tools are available, Telebee is not connected yet. Tell the user to add this to `~/.hermes/config.yaml`, run `hermes mcp login telebee`, and start a new session:
+
+```yaml
+mcp_servers:
+  telebee:
+    url: "https://api.telebee.ai/mcp"
+    auth: oauth
+    trust: untrusted
+```
+
+If the tools exist but a call fails with a sign-in error, ask the user to run `hermes mcp login telebee` again.
+
+## Place a call and stay on it
+
+1. Read `get_calling_guide` with `topic: "outbound"` and `call_format: "structured"` for the current request format before your first call in a session.
+2. Call `place_call` with `to`, `recipient`, `on_behalf_of`, `goal`, `authority`, `delegation: true` and `handoff: {"enabled": true}`. Write every phone number as `+1XXXXXXXXXX` with no spaces or punctuation. Use `handoff: {"enabled": false}` only when the user should not be rung. Put everything the call needs in `facts` and `questions`: the phone agent knows only what the request holds. Unless the user turned approvals off, Hermes shows them every field and asks before the call is placed.
+3. Call `track_call` with the returned `call_id` right away, and call it again after every result until the event is `ended`:
+   - `waiting`: call `track_call` again.
+   - `request`: the phone agent is asking you something while the other side waits. Check your tools or files for a few seconds, then call `track_call` with `reply: {"request_id": "...", "text": "..."}`. Put the answer first and keep names, numbers and dates exact. Approve only what the user approved. If you need the user, send `"final": false` first, ask them, then reply with the same `request_id`.
+   - `taken_over`: a person has the call now. Stop answering; keep calling `track_call` only to learn when it ends.
+   - `superseded`: another `track_call` owns this call. Stop here.
+   - `ended`: stop calling `track_call`.
+4. Read `get_call_transcript` and tell the user what happened: confirmed facts, commitments made, blockers, unanswered requests, and any replies that never reached the call. `outcome` is the phone network's result (answered, no answer, busy), not whether the goal succeeded.
+
+Replies on `track_call` run without a prompt: they answer questions inside a call the user already approved.
+
+## Other tools
+
+- `get_balance`: plan and remaining trial allowance. Safe to call without placing a call.
+- `get_call`, `list_calls`, `get_call_transcript`: call state and history.
+- `get_recording`: a temporary recording link. Once it expires the tool returns `recording_link_expired`; the transcript stays readable.
+- `hangup_call`: ends a call. Hermes asks first.
+- `get_call_settings`, `update_call_settings`: saved voice and inbound answering settings. Changes ask first.
+
+## Limits
+
+- US and Canadian numbers only. The plugin refuses numbers in other countries, emergency and N11 (911, 988, 211 to 811) and premium-rate (900, 976) numbers before anything is sent.
+- One outbound call at a time per account. Fair use, no bulk or automated outreach.
+- 42 languages: pass `language` when the other side prefers one other than English.
+- Texting exists only on Telebee business lines, through the business MCP endpoint (`https://api.telebee.ai/mcp/business`). The personal endpoint has no texting tools.
+- The phone agent says it is an AI when asked.
+- Free trial: 30 calls or 30 minutes, whichever comes first, no card. Plans: $8.99/mo Unlimited, $14.99/mo Unlimited Reserve (your own number), $18.99/mo Unlimited Reserve Plus (also answers calls to that number).
