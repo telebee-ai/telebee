@@ -1,0 +1,36 @@
+{
+  "id": "telebee",
+  "name": "Telebee",
+  "version": "1.0.0",
+  "description": "Place real phone calls to US and Canadian numbers from OpenClaw via Telebee's hosted OAuth MCP server. Navigates phone menus, waits on hold, speaks 42 languages, and returns transcripts.",
+  "categories": [
+    "voice"
+  ],
+  "activation": {
+    "onStartup": false
+  },
+  "reload": {
+    "turnHandover": true
+  },
+  "uiCapabilities": [],
+  "recommendedPrompts": [
+    "Check my Telebee plan and remaining trial calls without placing a call.",
+    "Call the pharmacy and ask whether my prescription is ready for pickup.",
+    "Call the restaurant and reserve a table for two at 7 PM this Friday."
+  ],
+  "skills": [
+    "./skills/telebee"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  },
+  "mcpServers": {
+    "telebee": {
+      "url": "https://api.telebee.ai/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "description": "Telebee hosted remote MCP server for real phone calls to US and Canadian numbers using OAuth 2.1 with PKCE."
+    }
+  }
+}

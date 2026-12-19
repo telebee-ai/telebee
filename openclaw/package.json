@@ -1,0 +1,55 @@
+{
+  "name": "@telebee-ai/telebee",
+  "version": "1.0.0",
+  "description": "Place real phone calls to US and Canadian numbers from OpenClaw through Telebee's hosted OAuth MCP server. Navigates phone menus, waits on hold, rings you in for decisions, and returns transcripts.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Telebee (https://telebee.ai)",
+  "homepage": "https://telebee.ai/guides/openclaw-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/telebee-ai/telebee.git",
+    "directory": "openclaw"
+  },
+  "bugs": {
+    "url": "https://github.com/telebee-ai/telebee/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "clawhub",
+    "telebee",
+    "phone-calls",
+    "voice",
+    "voice-agent",
+    "telephony",
+    "mcp"
+  ],
+  "files": [
+    "index.js",
+    "openclaw.plugin.json",
+    "skills/telebee/SKILL.md",
+    "assets/icon.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.11.12"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.11.12",
+      "minGatewayVersion": "2026.11.12"
+    },
+    "build": {
+      "openclawVersion": "2026.11.12",
+      "pluginSdkVersion": "2026.11.12"
+    }
+  }
+}

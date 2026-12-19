@@ -1,0 +1,14 @@
+{
+  "name": "telebee",
+  "version": "1.0.0",
+  "description": "Place real phone calls, handle phone menus and hold queues, bridge the user into a live call, and retrieve call results through Telebee's hosted MCP server.",
+  "author": {
+    "name": "Telebee",
+    "url": "https://telebee.ai"
+  },
+  "homepage": "https://telebee.ai",
+  "repository": "https://github.com/telebee-ai/telebee",
+  "license": "MIT",
+  "keywords": ["telebee", "phone calls", "live handoff", "mcp"],
+  "logo": "assets/logo.svg"
+}

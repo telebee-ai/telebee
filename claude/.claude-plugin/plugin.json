@@ -1,0 +1,20 @@
+{
+  "name": "telebee",
+  "version": "1.0.0",
+  "description": "Place real phone calls to US and Canadian numbers from Claude through Telebee's hosted OAuth MCP server. Navigates phone menus, waits on hold, speaks 42 languages, rings you in for decisions, and returns transcripts.",
+  "author": {
+    "name": "Telebee",
+    "url": "https://telebee.ai"
+  },
+  "homepage": "https://telebee.ai/guides/claude-mcp",
+  "repository": "https://github.com/telebee-ai/telebee",
+  "license": "MIT",
+  "keywords": [
+    "telebee",
+    "phone-calls",
+    "voice",
+    "voice-agent",
+    "telephony",
+    "mcp"
+  ]
+}

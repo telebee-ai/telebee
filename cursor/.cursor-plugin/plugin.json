@@ -1,0 +1,15 @@
+{
+  "name": "telebee",
+  "displayName": "Telebee",
+  "version": "1.0.0",
+  "description": "Real phone calls for your agent, to US and Canadian numbers: Telebee dials businesses, works phone menus, waits on hold, talks to whoever answers, and returns the outcome and transcript. Runs on Telebee's hosted OAuth MCP server.",
+  "author": {
+    "name": "Telebee",
+    "url": "https://telebee.ai"
+  },
+  "homepage": "https://telebee.ai",
+  "repository": "https://github.com/telebee-ai/telebee",
+  "license": "MIT",
+  "keywords": ["telebee", "phone-calls", "voice", "mcp"],
+  "logo": "assets/logo.png"
+}

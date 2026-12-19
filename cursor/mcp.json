@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "telebee": {
+      "url": "https://api.telebee.ai/mcp"
+    }
+  }
+}
